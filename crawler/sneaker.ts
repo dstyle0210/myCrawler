@@ -21,10 +21,12 @@ const {TG_TOKEN_MABONGPAPA,TG_CHATID_MABONGPAPA} = process.env; // ENV
         const today = (nowDate.getMonth()+1)+"-"+nowDate.getDate();
 
         prdList.forEach((productCard) => {
-            const caption = productCard.querySelector("[class^=css-]") as HTMLElement;
+            // 날짜 요소가 없는 카드(광고·배너 등)는 건너뛴다.
+            const caption = productCard.querySelector("[class^=css-]") as HTMLElement | null;
+            if(!caption) return;
             const dday = caption.innerText.replace(/\s+/gi,"").replace("월","-").replace("일","");
             if(today != dday) return;
-            const name = (productCard.querySelector(".details-text .category") as HTMLElement).innerText;
+            const name = (productCard.querySelector(".details-text .category") as HTMLElement | null)?.innerText ?? "(상품명 없음)";
             const href = (productCard as HTMLAnchorElement).href;
             todayLaunchList.push({name,link:href});
         });
